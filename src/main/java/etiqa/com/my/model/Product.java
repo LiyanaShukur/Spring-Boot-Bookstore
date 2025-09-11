@@ -12,86 +12,94 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+//import lombok.AllArgsConstructor;
+//import lombok.Getter;
+//import lombok.NoArgsConstructor;
+//import lombok.Setter;
+
 
 @Entity
 @Table(name = "products")
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
+//@Getter
+//@Setter
+//@NoArgsConstructor 
+//@AllArgsConstructor
 public class Product {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    
-    @Column(name = "book_title", nullable = false)
-    private String bookTitle;
-    
-    @Column(name = "book_price", nullable = false)
-    private BigDecimal bookPrice;
-    
-    @Column(name = "book_quantity", nullable = false)
-    private Integer bookQuantity;
-    
-    @CreationTimestamp
-    private LocalDateTime createdAt;
-    
-    @UpdateTimestamp
-    private LocalDateTime updatedAt;
-    
-    //manual getter setter
-    public Product() {
-    }
+ @Id
+ @GeneratedValue(strategy = GenerationType.IDENTITY)
+ private Long id;
+ 
+ @Column(name = "book_title", nullable = false)
+ private String bookTitle;
+ 
+ @Column(name = "book_price", nullable = false)
+ private BigDecimal bookPrice;
+ 
+ @Column(name = "book_quantity", nullable = false)
+ private Integer bookQuantity;
+ 
+ @CreationTimestamp
+ private LocalDateTime createdAt;
+ 
+ @UpdateTimestamp
+ private LocalDateTime updatedAt;
+ 
 
-    public Long getId() {
-        return id;
-    }
+ public Product() {
+ }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+ public Product(String bookTitle, BigDecimal bookPrice, Integer bookQuantity) {
+     this.bookTitle = bookTitle;
+     this.bookPrice = bookPrice;
+     this.bookQuantity = bookQuantity;
+ }
 
-    public String getBookTitle() {
-        return bookTitle;
-    }
+ // -------------- MANUAL GETTERS AND SETTERS --------------
+ public Long getId() {
+     return id;
+ }
 
-    public void setBookTitle(String bookTitle) {
-        this.bookTitle = bookTitle;
-    }
+ public void setId(Long id) {
+     this.id = id;
+ }
 
-    public BigDecimal getBookPrice() {
-        return bookPrice;
-    }
+ public String getBookTitle() {
+     return bookTitle;
+ }
 
-    public void setBookPrice(BigDecimal bookPrice) {
-        this.bookPrice = bookPrice;
-    }
+ public void setBookTitle(String bookTitle) {
+     this.bookTitle = bookTitle;
+ }
 
-    public Integer getBookQuantity() {
-        return bookQuantity;
-    }
+ public BigDecimal getBookPrice() {
+     return bookPrice;
+ }
 
-    public void setBookQuantity(Integer bookQuantity) {
-        this.bookQuantity = bookQuantity;
-    }
+ public void setBookPrice(BigDecimal bookPrice) {
+     this.bookPrice = bookPrice;
+ }
 
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
+ public Integer getBookQuantity() {
+     return bookQuantity;
+ }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
+ public void setBookQuantity(Integer bookQuantity) {
+     this.bookQuantity = bookQuantity;
+ }
 
-    public LocalDateTime getUpdatedAt() {
-        return updatedAt;
-    }
+ public LocalDateTime getCreatedAt() {
+     return createdAt;
+ }
 
-    public void setUpdatedAt(LocalDateTime updatedAt) {
-        this.updatedAt = updatedAt;
-    }
+ public void setCreatedAt(LocalDateTime createdAt) {
+     this.createdAt = createdAt;
+ }
+
+ public LocalDateTime getUpdatedAt() {
+     return updatedAt;
+ }
+
+ public void setUpdatedAt(LocalDateTime updatedAt) {
+     this.updatedAt = updatedAt;
+ }
 }

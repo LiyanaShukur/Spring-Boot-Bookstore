@@ -31,8 +31,10 @@ public class ProductService {
 	
     @Autowired
     private ProductRepository productRepository;
+    
+    
 
-    @Cacheable(key = "'all'") // Special key for all products
+   // @Cacheable(key = "'all'") // Special key for all products
     public List<Product> getAllProducts() {
         log.info("Database call - Fetching all products");
         return productRepository.findAll();
